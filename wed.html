@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HubTech - Portal Temático</title>
+    <style>
+        /* --- ESTILOS GLOBALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f0f12;
+            color: #f5f5f7;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            color: #00adb5;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        /* --- BARRA DE NAVEGACIÓN --- */
+        header {
+            background-color: #1a1a24;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #252538;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00adb5;
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: #eee;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active-link {
+            color: #00adb5;
+            background-color: #252538;
+        }
+
+        /* --- SISTEMA DE PESTAÑAS (OCULTAR/MOSTRAR) --- */
+        .tab-content {
+            display: none;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            flex: 1;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 50%;
+            height: 4px;
+            background-color: #00adb5;
+            border-radius: 2px;
+        }
+
+        /* --- SECCION INICIO (NUEVO FONDO RELACIONADO: SETUP TECH/GAMING) --- */
+        #inicio {
+            background: linear-gradient(180deg, rgba(15, 15, 18, 0.8) 0%, rgba(15, 15, 18, 0.96) 100%), 
+                        url('https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1200&q=80') no-repeat center/cover;
+            padding: 2rem;
+        }
+
+        .hero {
+            padding: 4rem 2rem;
+            background: rgba(26, 26, 36, 0.65); 
+            backdrop-filter: blur(8px); 
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+            text-align: center;
+        }
+
+        .hero h1 span { color: #00adb5; }
+
+        .summary-box {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .summary-box p {
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .summary-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .feature-item {
+            background-color: rgba(18, 18, 26, 0.85);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 3px solid #00adb5;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .feature-item h4 {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- BOTONES DE INICIO --- */
+        .btn-nav {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.6rem 1rem;
+            background-color: transparent;
+            color: #00adb5;
+            border: 1px solid #00adb5;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .btn-nav:hover {
+            background-color: #00adb5;
+            color: #fff;
+            box-shadow: 0 0 12px rgba(0, 173, 181, 0.4);
+        }
+
+        /* --- DISEÑO DE TARJETAS (GRID) --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background-color: rgba(26, 26, 36, 0.85); 
+            backdrop-filter: blur(4px); 
+            border: 1px solid #252538;
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 173, 181, 0.1);
+            border-color: #00adb5;
+        }
+
+        .card h3 { margin-bottom: 1rem; color: #eee; }
+
+        .tag {
+            display: inline-block;
+            background-color: #252538;
+            color: #00adb5;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        /* --- PERSONALIZACIONES Y FONDOS --- */
+        #gaming-feat { border-left-color: #ff2a74; }
+        #gaming-feat .btn-nav { color: #ff2a74; border-color: #ff2a74; }
+        #gaming-feat .btn-nav:hover { background-color: #ff2a74; color: #fff; box-shadow: 0 0 12px rgba(255, 42, 116, 0.4); }
+
+        #prog-feat { border-left-color: #10b981; }
+        #prog-feat .btn-nav { color: #10b981; border-color: #10b981; }
+        #prog-feat .btn-nav:hover { background-color: #10b981; color: #fff; box-shadow: 0 0 12px rgba(16, 185, 129, 0.4); }
+
+        #noticias {
+            background: linear-gradient(180deg, rgba(15, 15, 18, 0.88) 0%, rgba(15, 15, 18, 0.96) 100%), 
+                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80') no-repeat center/cover;
+            padding: 3rem;
+        }
+
+        #gaming {
+            background: linear-gradient(180deg, rgba(15, 15, 18, 0.85) 0%, rgba(15, 15, 18, 0.96) 100%), 
+                        url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80') no-repeat center/cover;
+            padding: 3rem;
+        }
+        #gaming h2::after { background-color: #ff2a74; }
+        #gaming .tag { color: #ff2a74; }
+        #gaming .card:hover { box-shadow: 0 10px 20px rgba(255, 42, 116, 0.1); border-color: #ff2a74; }
+
+        #programacion {
+            background: linear-gradient(180deg, rgba(15, 15, 18, 0.88) 0%, rgba(15, 15, 18, 0.96) 100%), 
+                        url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=1200&q=80') no-repeat center/cover;
+            padding: 3rem;
+        }
+        #programacion h2::after { background-color: #10b981; }
+        #programacion .tag { color: #10b981; }
+        #programacion .card:hover { box-shadow: 0 10px 20px rgba(16, 185, 129, 0.1); border-color: #10b981; }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #09090c;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            color: #666;
+            border-top: 1px solid #1a1a24;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo" id="logo-btn">Hub<span>Tech</span></div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#" class="nav-link active-link" data-target="inicio">Inicio</a></li>
+                    <li><a href="#" class="nav-link" data-target="noticias">Noticias</a></li>
+                    <li><a href="#" class="nav-link" data-target="gaming">Gaming</a></li>
+                    <li><a href="#" class="nav-link" data-target="programacion">Programación</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="inicio" class="tab-content active">
+            <div class="hero">
+                <h1>Bienvenido a <span>HubTech</span></h1>
+                
+                <div class="summary-box">
+                    <p>
+                        HubTech es tu plataforma digital centralizada de información y actualidad. Este portal ha sido diseñado con un enfoque dinámico y optimizado para mantenerte al día con las corrientes globales más importantes en tres ejes fundamentales: el acontecer mundial, el entretenimiento interactivo y el desarrollo de software.
+                    </p>
+                    <p>
+                        Navegando a través de nuestro menú superior, podrás acceder de forma instantánea a contenidos especializados. Explora lo que ofrece cada una de nuestras secciones a continuación:
+                    </p>
+
+                    <div class="summary-features">
+                        <div class="feature-item" id="noticias-feat">
+                            <div>
+                                <h4>Noticias del Mundo</h4>
+                                <p style="font-size: 0.9rem; color: #aaa; text-align: left; margin: 0;">Un vistazo a los eventos globales, ciencia, descubrimientos relevantes y transformaciones en el panorama internacional.</p>
+                            </div>
+                            <button class="btn-nav nav-link" data-target="noticias">Ver Noticias</button>
+                        </div>
+                        
+                        <div class="feature-item" id="gaming-feat">
+                            <div>
+                                <h4>Universo Gaming</h4>
+                                <p style="font-size: 0.9rem; color: #aaa; text-align: left; margin: 0;">Actualidad sobre la industria de los videojuegos, lanzamientos de peso, esports y consejos de rendimiento tecnológico.</p>
+                            </div>
+                            <button class="btn-nav nav-link" data-target="gaming">Entrar a Gaming</button>
+                        </div>
+                        
+                        <div class="feature-item" id="prog-feat">
+                            <div>
+                                <h4>Programación</h4>
+                                <p style="font-size: 0.9rem; color: #aaa; text-align: left; margin: 0;">Novedades sobre lenguajes de programación, herramientas de desarrollo, actualizaciones de software y automatización.</p>
+                            </div>
+                            <button class="btn-nav nav-link" data-target="programacion">Ver Código</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="noticias" class="tab-content">
+            <h2>Noticias del Mundo</h2>
+            <div class="grid">
+                <div class="card">
+                    <span class="tag">Ciencia</span>
+                    <h3>Avances históricos en la viabilidad de la fusión nuclear</h3>
+                    <p>Laboratorios internacionales logran mantener una reacción estable por un tiempo récord, acercándonos un paso más hacia una energía limpia e inagotable para las próximas décadas.</p>
+                </div>
+                <div class="card">
+                    <span class="tag">Espacio</span>
+                    <h3>Nueva misión espacial internacional rumbo a Júpiter</h3>
+                    <p>Agencias espaciales han lanzado con éxito una sonda equipada con tecnología de punta para analizar si las lunas congeladas del planeta albergan condiciones para la vida.</p>
+                </div>
+                <div class="card">
+                    <span class="tag">Global</span>
+                    <h3>Las ciudades del futuro apuestan por la infraestructura verde</h3>
+                    <p>Los principales centros urbanos del mundo comienzan a implementar un modelo de diseño sostenible que integra sistemas de transporte eléctrico masivo y techos vivos obligatorios.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gaming" class="tab-content">
+            <h2>Actualidad Gaming</h2>
+            <div class="grid">
+                <div class="card">
+                    <span class="tag">Lanzamientos</span>
+                    <h3>El título de estrategia más esperado revela sus mecánicas</h3>
+                    <p>Los desarrolladores compartieron un extenso adelanto enfocado en la gestión táctica de recursos en tiempo real y la optimización para juego cruzado entre PC y móviles.</p>
+                </div>
+                <div class="card">
+                    <span class="tag">Esports</span>
+                    <h3>Las finales mundiales de shooters rompen récords de audiencia</h3>
+                    <p>El evento internacional celebrado este fin de semana consolidó a los nuevos equipos de la escena competitiva, registrando millones de espectadores simultáneos en plataformas de streaming.</p>
+                </div>
+                <div class="card">
+                    <span class="tag">Hardware</span>
+                    <h3>Consolas portátiles reciben importantes mejoras de rendimiento</h3>
+                    <p>Nuevas actualizaciones de firmware y parches de optimización permiten exprimir más fotogramas por segundo en títulos exigentes de acción rápida sin sacrificar batería.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="programacion" class="tab-content">
+            <h2>Noticias de Programación</h2>
+            <div class="grid">
+                <div class="card">
+                    <span class="tag">Python</span>
+                    <h3>Nueva versión optimiza el procesamiento de datos</h3>
+                    <p>La comunidad open-source presenta mejoras críticas en el motor de ejecución de Python, logrando que los scripts de automatización masiva y web scraping sean notablemente más rápidos.</p>
+                </div>
+                <div class="card">
+                    <span class="tag">Herramientas</span>
+                    <h3>Herramientas de IA se integran profundamente en los IDEs</h3>
+                    <p>Las últimas extensiones para editores de código como VS Code ahora ofrecen sugerencias de arquitectura limpia basadas en la lógica de backend en tiempo real.</p>
+                </div>
+                <div class="card">
+                    <span class="tag">C# / Web</span>
+                    <h3>El auge de WebAssembly revoluciona el desarrollo frontend</h3>
+                    <p>Cada vez más desarrolladores de software están adoptando arquitecturas modernas basadas en C# y WebAssembly para compilar código complejo directamente en el navegador.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 HubTech. Desarrollado con HTML, CSS y JS.</p>
+    </footer>
+
+    <script>
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.tab-content');
+        const logoBtn = document.getElementById('logo-btn');
+
+        function switchTab(targetId) {
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            const activeSection = document.getElementById(targetId);
+            if (activeSection) {
+                activeSection.classList.add('active');
+            }
+
+            navLinks.forEach(link => {
+                link.classList.remove('active-link');
+                if (link.getAttribute('data-target') === targetId) {
+                    link.classList.add('active-link');
+                }
+            });
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('data-target');
+                switchTab(targetId);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        logoBtn.addEventListener('click', () => {
+            switchTab('inicio');
+        });
+    </script>
+
+</body>
+</html>
